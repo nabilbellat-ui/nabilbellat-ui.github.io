@@ -1,0 +1,95 @@
+/* Couleurs du jeu : bois, papier, émail. Les polices viennent du dossier confidentialite/ */
+@font-face{font-family:Lalezar;font-display:swap;src:url(confidentialite/lalezar-latin-400-normal.woff2)}
+@font-face{font-family:Lalezar;font-display:swap;src:url(confidentialite/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;font-display:swap;font-weight:500;src:url(confidentialite/tajawal-latin-500-normal.woff2)}
+@font-face{font-family:Tajawal;font-display:swap;font-weight:700;src:url(confidentialite/tajawal-latin-700-normal.woff2)}
+@font-face{font-family:Tajawal;font-display:swap;font-weight:500;src:url(confidentialite/tajawal-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Tajawal;font-display:swap;font-weight:700;src:url(confidentialite/tajawal-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+:root{color-scheme:dark;--bois:#170903;--papier:#dcc79c;--encre:#33190c;--rouge:#8d1a12;--creme:#f7e8cb;--sable:#cdb18a;--or:#ffce73;--bord:clamp(18px,5vw,40px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bois);color:var(--creme);font:500 18px/1.55 Tajawal,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+h2{font:400 clamp(32px,5.4vw,52px)/1.08 Lalezar;text-wrap:balance}
+h3{font:400 23px/1.15 Lalezar}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{color:var(--or)}
+a:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:4px}
+
+/* Ouverture : la table du jeu. --l = largeur de l'image, plus large que l'écran sur téléphone */
+header{position:relative;--l:max(100vw,176vw);text-align:center;overflow:clip}
+.table{position:absolute;top:calc(var(--l)*-.075);left:50%;width:var(--l);margin-left:calc(var(--l)*-.51);direction:ltr;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.table>img:first-child{width:100%;height:auto}
+.signature{position:absolute;left:40%;top:52%;width:23%;height:auto;transform:rotate(.6deg)}
+nav{position:relative;display:flex;justify-content:center;gap:6px;padding:10px var(--bord)}
+nav a{display:flex;align-items:center;min-height:44px;padding:4px 14px 0;color:var(--creme);font-weight:700;text-decoration:none;text-shadow:0 1px 3px #000}
+nav a:hover{color:var(--or)}
+nav a[aria-current]{color:var(--or);box-shadow:inset 0 -2px var(--or)}
+.ouverture{position:relative;padding:calc(var(--l)*.37 - 64px) var(--bord) 64px}
+.accroche{max-width:25em;margin:auto;font:400 clamp(25px,3.3vw,38px)/1.22 Lalezar;text-wrap:balance;text-shadow:0 2px 8px #000}
+.plaque{display:grid;place-items:center;width:min(370px,100%);aspect-ratio:713/204;margin:22px auto 0;padding:.1em 26px .15em;background:url(img/plaque-rouge.webp) center/100% 100%;color:#f9f0dc;font:400 clamp(20px,5.6vw,25px)/1.1 Lalezar;text-align:center;text-decoration:none;text-shadow:0 2px 2px #0008}
+a.plaque:hover{filter:brightness(1.2)}
+.android{margin-top:6px;color:var(--sable)}
+
+main{display:grid;gap:clamp(72px,11vw,128px);padding-bottom:clamp(64px,9vw,112px)}
+section{width:min(1180px,100% - 2*var(--bord));margin-inline:auto}
+section>h2{margin-bottom:clamp(22px,3vw,36px)}
+
+.jeu{display:grid;gap:18px 48px}
+.jeu img{width:100%;height:auto;border-radius:6px}
+.jeu>h2{margin:10px 0 0}
+.jeu p+p{margin-top:14px}
+.jeu div{max-width:62ch}
+
+/* Méthode : une feuille de papier */
+.methode{padding:clamp(24px,4vw,48px);background:var(--papier);color:var(--encre);border-radius:3px;box-shadow:0 18px 40px #0009}
+.methode h2{color:var(--rouge)}
+.methode ul{display:grid;gap:22px 36px}
+.methode li{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center}
+.methode li img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 4px #33190c66)}
+.methode p{line-height:1.35}
+
+.plan{width:100%;height:auto;border-radius:3px}
+.missions ol{counter-reset:m;display:grid;gap:18px 40px;margin-top:28px}
+.missions li{counter-increment:m;display:grid;grid-template-columns:40px 1fr;column-gap:14px}
+.missions li::before{content:counter(m);grid-row:span 2;width:38px;height:38px;display:grid;place-items:center;padding-top:3px;border-radius:50%;background:#b3261b;box-shadow:inset 0 0 0 3px #b3261b,inset 0 0 0 5px #f7e8cb;font:400 18px/1 Lalezar}
+.missions p{color:var(--sable);line-height:1.35}
+
+.gens ul{display:grid;grid-template-columns:1fr 1fr;gap:30px 18px}
+.gens li img{width:100%;height:auto;margin-bottom:14px;border:clamp(5px,.8vw,9px) solid #e9e1d2;box-shadow:0 10px 22px #000a}
+.gens li:nth-child(odd) img{transform:rotate(-1.6deg)}
+.gens li:nth-child(even) img{transform:rotate(1.3deg)}
+.gens p{margin-top:4px;color:var(--sable);line-height:1.35}
+
+.vues>div{display:grid;gap:28px 24px}
+.vues img{width:100%;height:auto;border-radius:6px}
+figcaption{margin-top:10px;line-height:1.35}
+
+.aussi li{padding:14px 0 12px;border-top:1px solid #cdb18a40}
+.aussi li:last-child{border-bottom:1px solid #cdb18a40}
+.aussi .plaque{margin-top:44px}
+
+footer{display:grid;gap:10px;padding:32px var(--bord) 40px;border-top:1px solid #cdb18a40;text-align:center;color:var(--sable);font-size:16px}
+.liens a{display:inline-block;padding:10px 14px}
+
+@media(min-width:640px){.methode ul,.missions ol{grid-template-columns:1fr 1fr}}
+@media(min-width:760px){
+header{--l:max(103vw,1040px)}
+.table{top:calc(var(--l)*-.13)}
+.ouverture{padding-top:calc(var(--l)*.315 - 64px)}
+.jeu{grid-template-columns:1fr 1fr}.jeu img{grid-column:1/-1}
+.vues>div{grid-template-columns:1fr 1fr}
+.gens ul{grid-template-columns:repeat(4,1fr);gap:28px}
+}
+@media(min-width:980px){
+.methode ul{grid-template-columns:repeat(3,1fr)}
+.missions{display:grid;grid-template-columns:1.15fr 1fr;column-gap:48px}
+.missions>h2{grid-column:1/-1}
+.missions .plan{position:sticky;top:32px}
+.missions ol{grid-template-columns:1fr;gap:15px;margin:0}
+.aussi{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.aussi ul{grid-row:1/3;grid-column:2}
+.aussi .plaque{margin:0;align-self:start}
+}
